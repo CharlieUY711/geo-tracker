@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Compartir ubicación</title>
+</head>
+<body>
+  <h2>Compartir ubicación</h2>
+  <p>Para continuar, comparte tu ubicación.</p>
+
+  <button onclick="getLocation()">Compartir ubicación</button>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const linkId = params.get("id");
+
+    function getLocation() {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          fetch("/api/ubicacion", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              accuracy: pos.coords.accuracy,
+              linkId
+            })
+          }).then(() => alert("Ubicación enviada"));
+        },
+        () => alert("Permiso requerido")
+      );
+    }
+  </script>
+</body>
+</html>
